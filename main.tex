@@ -1,0 +1,297 @@
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{geometry}
+\usepackage{fancyhdr} % For headers and footers
+\usepackage{pdfpages} % For including PDF files
+\usepackage{textcomp}
+\geometry{a4paper, margin=2.5cm}
+
+% -------------------------------
+% Métadonnées à personnaliser
+% -------------------------------
+\newcommand{\universityName}{Université Toulouse Capitole}
+\newcommand{\reportYear}{2025-2026}
+\newcommand{\reportTitle}{Rapport SOIP}
+\newcommand{\programName}{Master 1 MIAGE}
+\newcommand{\ueName}{UE Professionnalisation}
+\newcommand{\studentName}{Prénom Nom}
+\newcommand{\logoPath}{ut-capitole.jpg} % Mettre à jour si besoin
+\newcommand{\cvPath}{cv_example.pdf} % Chemin vers le CV (PDF)
+
+% Pied de page standardisé
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\universityName\ \reportYear{} -- \studentName{} -- \programName}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\title{\reportTitle\\\programName\\\ueName}
+\author{\studentName}
+\date{}
+
+\begin{document}
+
+% PAGE DE GARDE
+\begin{titlepage}
+    \centering
+
+    \vspace{2cm}
+
+    {\LARGE\bfseries \reportTitle\par}
+    \vspace{0.5cm}
+    {\Large \programName\par}
+    \vspace{0.3cm}
+    {\large \ueName\par}
+
+    \vfill
+    % Logo établissement
+    \IfFileExists{\logoPath}{%
+        \includegraphics[width=0.35\textwidth]{\logoPath}%
+    }{%
+        \fbox{\parbox{0.6\textwidth}{Ajoutez le logo de l'établissement dans \texttt{\logoPath}.}}%
+    }
+    \vfill
+
+    {\large Année universitaire \reportYear\par}
+
+    \vspace{1cm}
+
+    {\Large\bfseries \studentName\par}
+
+    \vspace{1cm}
+\end{titlepage}\newpage
+
+% SOMMAIRE
+\tableofcontents
+\thispagestyle{fancy}
+
+\newpage
+
+% CV
+\section*{Curriculum Vitae}
+\addcontentsline{toc}{section}{Curriculum Vitae}
+
+\IfFileExists{\cvPath}{%
+    \includepdf[pages=-]{\cvPath}%
+}{%
+    \begin{center}
+        \fbox{\parbox{0.8\textwidth}{Ajoutez votre CV au format PDF dans \texttt{\cvPath} ou modifiez la commande \texttt{\textbackslash cvPath}.}}
+    \end{center}
+}
+
+\newpage
+
+% LISTE DES ATELIERS SUIVIS
+\section*{Liste des ateliers suivis}
+\addcontentsline{toc}{section}{Liste des ateliers suivis}
+
+\subsection*{Ateliers obligatoires}
+\begin{itemize}
+    \item Atelier obligatoire 1 (durée) -- Date : \dotfill
+    \item Atelier obligatoire 2 (durée) -- Date : \dotfill
+\end{itemize}
+
+\subsection*{Ateliers au choix (3 ateliers - 4h30)}
+\begin{enumerate}
+    \item Atelier au choix 1 (durée) -- Date : \dotfill
+    \item Atelier au choix 2 (durée) -- Date : \dotfill
+    \item Atelier au choix 3 (durée) -- Date : \dotfill
+\end{enumerate}
+
+\noindent\textit{Remplacez les intitulés et dates par vos ateliers. Ajoutez des justificatifs si demandé par votre département.}
+
+\newpage
+
+% PROJET DE STAGE
+\section{Projet de stage}
+
+\subsection{Les objectifs}
+
+\subsubsection{Pourquoi faire un stage ? Qu'est-ce que j'en attends ?}
+\begin{itemize}
+    \item Objectifs personnels : \dotfill
+    \item Compétences à développer : \dotfill
+    \item Types de missions souhaitées : \dotfill
+\end{itemize}
+
+\subsubsection{Quel intérêt pour l'entreprise de prendre un stagiaire ?}
+\begin{itemize}
+    \item Valeur ajoutée pour l'entreprise (regard neuf, sujets à explorer) : \dotfill
+    \item Périmètre de contribution : \dotfill
+    \item Livrables attendus : \dotfill
+\end{itemize}
+
+\subsection{Missions et activités qui m'intéressent}
+
+\subsubsection{Comment construire mon projet de stage ?}
+
+\paragraph{Quel lien le stage peut-il avoir avec mes études ?}
+\textit{Décrivez le lien avec vos cours, projets, compétences transverses.}
+
+\paragraph{Quel lien a-t-il avec mon projet professionnel ?}
+\textit{Positionnez le stage par rapport à votre trajectoire (métier, secteur, responsabilités).}
+
+\paragraph{Quelles sont les connaissances et les compétences que je souhaite mobiliser ?}
+\textit{Listez 4--6 compétences techniques et humaines ciblées.}
+
+\paragraph{Quelles sont les missions, les activités, les tâches que j'aimerais assurer ?}
+\textit{Précisez les missions principales (ex. prototypage, intégration, analyse).}
+
+\paragraph{Qu'est-ce que je voudrais éviter ? Et pourquoi ?}
+\textit{Mentionnez les activités à éviter (ex. maintenance pure, absence d'encadrement).}
+
+\subsubsection{Comment définir la ou les missions du stage ? Quelles sont les informations nécessaires ?}
+
+\paragraph{Quels sont les secteurs d'activité en lien avec ma formation ?}
+\textit{Citez 3--5 secteurs possibles.}
+
+\paragraph{Quelles entreprises pourraient être intéressées par mes compétences ?}
+\textit{Listez quelques entreprises ou types de structures.}
+
+\paragraph{Quels types de stages sont proposés ?}
+\textit{R\&D, produit, intégration, data/IA, etc.}
+
+\paragraph{Dans quelle direction, quel service ?}
+\textit{Indiquez l'équipe ou la direction cible.}
+
+\paragraph{Quelles sont les fonctions de l'entreprise correspondant à ma formation ?}
+\textit{Fonctions métiers visées (ingénieur logiciel, data, produit, etc.).}
+
+\subsection{Les modalités du stage}
+
+\subsubsection{Quelles sont les modalités d'organisation du stage ?}
+
+\paragraph{Période ? Durée envisagée (ou obligatoire) ?}
+\begin{itemize}
+    \item Période cible : \dotfill
+    \item Durée : \dotfill
+\end{itemize}
+
+\paragraph{Quelles procédures administratives et réglementations (convention de stage, assurance) ?}
+\textit{Listez les documents à réunir (convention, assurance, NDA, RGPD).}
+
+\subsubsection{Synthèse des conditions proposées}
+\begin{itemize}
+    \item Poste : \dotfill
+    \item Durée / dates : \dotfill
+    \item Gratification : \dotfill
+    \item Avantages : \dotfill
+    \item Contact RH / tuteur : \dotfill
+\end{itemize}
+
+\subsubsection{Quelles sont les modalités d'organisation dans l'entreprise visée ?}
+
+\paragraph{L'entreprise accueille-t-elle des stagiaires aux dates et durées qui me conviennent ?}
+\textit{Précisez la compatibilité calendrier.}
+
+\paragraph{Comment l'encadrement des stagiaires est-il assuré ?}
+\textit{Décrivez l'encadrement (manager, tuteur, rituels).}
+
+\paragraph{Gratification des stagiaires ?}
+\textit{Montant, avantages sociaux, tickets resto, transport.}
+
+\subsection{Repérer les atouts}
+
+\subsubsection{Quels sont mes points forts, mes atouts pour le stage ?}
+\begin{itemize}
+    \item Atout 1 : \dotfill
+    \item Atout 2 : \dotfill
+    \item Atout 3 : \dotfill
+\end{itemize}
+
+\subsubsection{Identifier mes connaissances, mes compétences, mes atouts personnels à travers mes expériences}
+\textit{Reliez 2--3 expériences à des compétences clés (techniques et soft skills).}
+
+\subsubsection{Quels sont les critères pertinents pour le choix d'un lieu de stage ?}
+
+\paragraph{Secteur d'activité en expansion ?}
+\textit{Exemples : cloud, IA, finance, santé, etc.}
+
+\paragraph{Type d'entreprise (grande entreprise, PME/PMI, start-up, cabinet, collectivité, etc.) ?}
+\textit{Argumentez vos préférences.}
+
+\paragraph{Atouts de l'entreprise visée : taille, place sur le marché, dynamisme, etc. ?}
+\textit{Notez 3 atouts recherchés.}
+
+\subsection{Repérer les contraintes}
+
+\subsubsection{Quelles sont mes contraintes personnelles ?}
+
+\paragraph{Familiales}
+\textit{Disponibilités, obligations, déplacements.}
+
+\paragraph{Géographiques (moyen de transport et de logement)}
+\textit{Ville cible, mobilité, logement.}
+
+\paragraph{Financières}
+\textit{Budget, attentes de gratification, aides.}
+
+\paragraph{Activités extra-universitaires (sport en compétition, jobs, engagements divers)}
+\textit{Disponibilités hebdomadaires, contraintes horaires.}
+
+\subsubsection{Quelles sont les contraintes du stage dans l'entreprise visée ?}
+
+\paragraph{Dates possibles ou périodes d'accueil des stagiaires}
+\textit{Fenêtre d'accueil, flexibilité.}
+
+\paragraph{Localisation du stage : niveau local, régional, national, international}
+\textit{Lieu principal et options télétravail.}
+
+\paragraph{Coûts liés au transport, au logement, à la nourriture, etc.}
+\textit{Budget estimé et solutions.}
+
+\paragraph{Conditions de travail : extérieur, horaires, etc.}
+\textit{Horaires, télétravail, matériel.}
+
+\paragraph{Responsabilités particulières : projet à mener dans un temps contraint, gestion de budget, encadrement d'équipe}
+\textit{Contraintes spécifiques à anticiper.}
+
+\subsection{Synthèse de mon projet}
+
+\textbf{À personnaliser :}
+\begin{itemize}
+    \item Cible de stage (poste, secteur, localisation) : \dotfill
+    \item Objectifs d'apprentissage : \dotfill
+    \item Livrables ou résultats attendus : \dotfill
+    \item Atouts mobilisés : \dotfill
+    \item Contraintes principales : \dotfill
+\end{itemize}
+
+\newpage
+
+% ATELIERS AU CHOIX
+\section{Synthèses des ateliers au choix}
+
+\subsection{Atelier au choix 1 : \dotfill}
+
+\textbf{Description :} \textit{Titre, objectifs, intervenant.}
+
+\vspace{0.5cm}
+\textbf{Synthèse personnelle (10--15 lignes) :}
+
+\textit{Résumez les points clés, les outils ou méthodes vus, et ce que vous retenez pour votre projet professionnel.}
+
+\subsection{Atelier au choix 2 : \dotfill}
+
+\textbf{Description :} \textit{Titre, objectifs, intervenant.}
+
+\vspace{0.5cm}
+
+\textbf{Synthèse personnelle (10--15 lignes) :}
+
+\textit{Résumez les points clés, les outils ou méthodes vus, et ce que vous retenez pour votre projet professionnel.}
+
+\subsection{Atelier au choix 3 : \dotfill}
+
+\textbf{Description :} \textit{Titre, objectifs, intervenant.}
+
+\vspace{0.5cm}
+
+\textbf{Synthèse personnelle (10--15 lignes) :}
+
+\textit{Résumez les points clés, les outils ou méthodes vus, et ce que vous retenez pour votre projet professionnel.}
+
+\end{document}
